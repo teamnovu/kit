@@ -8,5 +8,5 @@
   "packages/operations": "0.1.0",
   "packages/shopware-api-client": "0.2.0",
   "packages/shopware-composables": "0.2.0",
-  "packages/vue-forms": "0.5.0"
+  "packages/vue-forms": "0.5.1"
 }
