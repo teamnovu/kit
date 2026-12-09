@@ -12,7 +12,7 @@
       :errors="errors"
       :name="path"
       @update:model-value="setData"
-      v-bind="{...componentProps, ...$attrs}"
+      v-bind="withoutUndefined({...componentProps, ...$attrs})"
     >
       <slot />
 
@@ -37,6 +37,7 @@
     TDataOut = TData
   "
 >
+import { omitBy } from 'lodash-es'
 import { type Component } from 'vue'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import type { Paths } from '../types/util.ts'
@@ -62,4 +63,6 @@ defineOptions({
 defineProps<FormFieldWrapperProps<TData, TPath, TComponent, TDataOut>>()
 
 defineSlots<Record<string, (props: any) => any>>()
+
+const withoutUndefined = (bindings: Record<string, unknown>) => omitBy(bindings, value => value === undefined)
 </script>
